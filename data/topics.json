@@ -1,0 +1,86 @@
+[
+  {
+    "id": "topic1",
+    "href": "tendering-manual.html",
+    "title": {
+      "nl": "Hoe te beginnen met Aanbestedingen",
+      "en": "How to start with Tendering",
+      "fr": "Comment démarrer avec les appels d'offres"
+    },
+    "desc": {
+      "nl": "Nieuw in Aanbestedingen? Begin hier! Leer de basis van projectopzet en berekeningen.",
+      "en": "New to Tendering? Start here! Learn the basics of project setup and calculations.",
+      "fr": "Nouveau dans les appels d'offres ? Commencez ici ! Apprenez les bases de la configuration de projet et des calculs."
+    }
+  },
+  {
+    "id": "topic2",
+    "href": "project-manual.html",
+    "title": {
+      "nl": "BIM: IFC-bestanden in de viewer",
+      "en": "BIM: IFC files in viewer",
+      "fr": "BIM : fichiers IFC dans la visionneuse"
+    },
+    "desc": {
+      "nl": "Probleemoplossingsgids voor IFC-bestandsproblemen in de BIM-viewer.",
+      "en": "Troubleshooting guide for IFC file issues in the BIM viewer.",
+      "fr": "Guide de dépannage pour les problèmes de fichiers IFC dans la visionneuse BIM."
+    }
+  },
+  {
+    "id": "topic3",
+    "href": "finance-manual.html",
+    "title": {
+      "nl": "Financiën: BTW-aangifte",
+      "en": "Finance: VAT return",
+      "fr": "Finance : déclaration TVA"
+    },
+    "desc": {
+      "nl": "Complete gids voor het voorbereiden en indienen van BTW-aangiften via de Financiënmodule.",
+      "en": "Complete guide to preparing and submitting VAT returns through the Finance module.",
+      "fr": "Guide complet pour préparer et soumettre les déclarations TVA via le module Finance."
+    }
+  },
+  {
+    "id": "topic4",
+    "href": "user-management-manual.html",
+    "title": {
+      "nl": "Personeelsbeheer",
+      "en": "People management",
+      "fr": "Gestion du personnel"
+    },
+    "desc": {
+      "nl": "Beheer uw team, volg uren bij en bereid verloning efficiënt voor.",
+      "en": "Manage your team, track hours, and prepare payroll efficiently.",
+      "fr": "Gérez votre équipe, suivez les heures et préparez la paie efficacement."
+    }
+  },
+  {
+    "id": "topic5",
+    "href": "logistics-manual.html",
+    "title": {
+      "nl": "Logistiek app",
+      "en": "Logistics app",
+      "fr": "Application Logistique"
+    },
+    "desc": {
+      "nl": "Volg materialen, beheer voorraad en coördineer leveringen vanaf de bouwplaats.",
+      "en": "Track materials, manage inventory, and coordinate deliveries from the construction site.",
+      "fr": "Suivez les matériaux, gérez les stocks et coordonnez les livraisons depuis le chantier."
+    }
+  },
+  {
+    "id": "topic6",
+    "href": "einvoice-manual.html",
+    "title": {
+      "nl": "E-factuur",
+      "en": "E-invoice",
+      "fr": "Facture électronique"
+    },
+    "desc": {
+      "nl": "Stel elektronische facturen in en verzend ze via Peppol voor snellere betalingsverwerking.",
+      "en": "Set up and send electronic invoices through Peppol for faster payment processing.",
+      "fr": "Configurez et envoyez des factures électroniques via Peppol pour un traitement des paiements plus rapide."
+    }
+  }
+]

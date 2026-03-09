@@ -1,0 +1,73 @@
+{
+  "nav": {
+    "support": "Support",
+    "logmeinLabel": "LogMeIn :",
+    "logmeinPlaceholder": "Entrez le code à 6 chiffres",
+    "logmeinStart": "DÉMARRER LOGMEIN",
+    "teamviewerLabel": "Teamviewer :",
+    "teamviewerStart": "Démarrer Teamviewer",
+    "shortcutApps": "raccourcis applications bureau",
+    "signOut": "Se déconnecter"
+  },
+  "sidebar": {
+    "modules": "Modules",
+    "generalSettings": "Paramètres généraux",
+    "dailyReport": "Le rapport journalier",
+    "einvoice": "Facture électronique",
+    "finance": "Finance",
+    "kpdCloud": "KPD Cloud",
+    "logistics": "Logistique",
+    "peppol": "PEPPOL",
+    "project": "Projet",
+    "publican": "Publican",
+    "realEstate": "Immobilier",
+    "userManagement": "Gestion des utilisateurs",
+    "tendering": "Appels d'offres",
+    "wic": "WIC",
+    "manual": "Manuel",
+    "releaseNotes": "Notes de version",
+    "faq": "FAQ",
+    "howToSetup": "Comment configurer le système",
+    "wicman": "WICMan"
+  },
+  "manualNav": {
+    "backLink": "Retour au Centre de connaissances"
+  },
+  "home": {
+    "badge": "Aide & Documentation",
+    "heroTitle": "Centre de connaissances KPD",
+    "heroSubtitle": "Trouvez des réponses, des guides et des tutoriels pour tous les modules KPD",
+    "searchPlaceholder": "Recherchez n'importe quoi… essayez \"créer un projet\"",
+    "tagFinance": "finance",
+    "tagTender": "enregistrement d'appel d'offres",
+    "tagProject": "création de projet",
+    "popularTopics": "Sujets populaires",
+    "featuredTitle": "Regardez nos tutoriels",
+    "featuredSubtitle": "Nos consultants créent des guides vidéo étape par étape sur la façon de travailler avec les modules KPD",
+    "featuredButton": "Médiathèque",
+    "whatsNew": "Quoi de neuf",
+    "news1Title": "KPD rejoint ACEVE",
+    "news1Subtitle": "Bonne nouvelle ! KPD a officiellement rejoint ACEVE, marquant une étape importante dans notre parcours pour fournir de meilleures solutions logicielles de construction.",
+    "news2Title": "KPD exploite l'IA",
+    "news2Subtitle": "Découvrez comment KPD intègre la technologie IA pour améliorer la productivité, rationaliser les flux de travail et fournir des informations plus intelligentes pour les projets de construction.",
+    "contactTitle": "Vous avez encore des questions ?",
+    "contactButton": "Contactez-nous"
+  },
+  "media": {
+    "backLink": "Retour au Centre de connaissances",
+    "pageTitle": "Médiathèque",
+    "breadcrumbHome": "Centre de connaissances",
+    "breadcrumbPage": "Médiathèque",
+    "subtitle1": "Guides vidéo, enregistrements de webinaires et démos de produits pour tous les modules KPD.",
+    "subtitle2": "Cliquez sur une vidéo pour la regarder sur YouTube.",
+    "logistics": "DÉMO Logistique",
+    "tendering": "DÉMO Appels d'offres",
+    "timesheet": "DÉMO Application de feuilles de temps",
+    "invoice": "DÉMO Approbation de factures",
+    "logisticsCount": "3 vidéos",
+    "tenderingCount": "4 vidéos",
+    "timesheetCount": "1 vidéo",
+    "invoiceCount": "1 vidéo",
+    "watchYoutube": "Regarder sur YouTube"
+  }
+}

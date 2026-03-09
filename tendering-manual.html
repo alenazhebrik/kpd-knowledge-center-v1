@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tendering Manual - KPD Knowledge Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/manual.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+                <a href="index.html" class="logo">
+            <svg width="108" height="32" viewBox="0 0 108 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="1" width="4" height="28" rx="1.8" fill="#1e1b5e"/>
+                <path d="M3.8 16 L15 2" stroke="#1e1b5e" stroke-width="4.2" stroke-linecap="round"/>
+                <path d="M3.8 16 L15 30" stroke="#1e1b5e" stroke-width="4.2" stroke-linecap="round"/>
+                <path d="M8 22 L15 30" stroke="#6381E8" stroke-width="4.2" stroke-linecap="round"/>
+                <text x="22" y="24" font-family="Inter,-apple-system,BlinkMacSystemFont,sans-serif"
+                      font-weight="800" font-size="23" fill="#1e1b5e" letter-spacing="-0.3">PD</text>
+            </svg>
+        </a>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="user-avatar">AZ</div>
+                <span class="user-email">Logged in as alena.zhebryk@kpd.be</span>
+            </div>
+            <div class="language-selector">
+                <button>NL</button>
+                <button class="active">EN</button>
+                <button>FR</button>
+            </div>
+            <div class="support-wrapper">
+                <button class="support-btn" id="supportBtn" data-i18n="nav.support">Support</button>
+                <div class="support-dropdown" id="supportDropdown">
+                    <div class="support-section-label" data-i18n="nav.logmeinLabel">LogMeIn:</div>
+                    <div class="logmein-row">
+                        <div class="logmein-input-wrapper">
+                            <span class="logmein-pencil">✏</span>
+                            <input class="logmein-input" type="text" placeholder="Voer de code van 6 cijfers in" data-i18n-placeholder="nav.logmeinPlaceholder" maxlength="6" id="logmeinCode">
+                            <span class="logmein-required-dot"></span>
+                        </div>
+                        <button class="logmein-start-btn" id="logmeinStartBtn" data-i18n="nav.logmeinStart">START LOGMEIN</button>
+                    </div>
+                    <div class="support-section-label" data-i18n="nav.teamviewerLabel">Teamviewer:</div>
+                    <button class="teamviewer-btn" id="teamviewerStartBtn">
+                        <div class="tv-icon-wrap">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 17L3 12L7 7" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M3 12H21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M17 7L21 12L17 17" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span data-i18n="nav.teamviewerStart">Start Teamviewer</span>
+                    </button>
+                    <ul class="support-links-list">
+                        <li><a href="#" data-i18n="nav.shortcutApps">shortcut apps bureaulad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <button class="sign-out-btn" data-i18n="nav.signOut">Sign out</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar with Chapters -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="back-link">
+                    <span>←</span>
+                    <span data-i18n="manualNav.backLink">Back to Knowledge Center</span>
+                </a>
+                <div class="sidebar-title">
+                    <span>📋</span>
+                    <span id="tnd-title">Tendering Manual</span>
+                </div>
+            </div>
+
+            <div id="tnd-sidebar"></div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div id="tnd-content"></div>
+        </main>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/manual.js"></script>
+    <script>
+    (function () {
+        'use strict';
+
+        var cache = {};
+        var activeSection = null; /* {chapterIdx, sectionIdx} or null for chapter intro */
+
+        function getLang() {
+            return localStorage.getItem('kpd-lang') || 'nl';
+        }
+
+        function load(lang) {
+            if (cache[lang]) { render(cache[lang]); return; }
+            fetch('data/manuals/tendering-' + lang + '.json')
+                .then(function (r) { return r.json(); })
+                .then(function (data) { cache[lang] = data; render(data); });
+        }
+
+        function render(data) {
+            document.getElementById('tnd-title').textContent = data.title || 'Tendering Manual';
+            renderSidebar(data);
+            /* Show first section of first chapter by default, or restore active */
+            if (!activeSection) {
+                if (data.chapters && data.chapters.length) {
+                    var ch = data.chapters[0];
+                    if (ch.sections && ch.sections.length) {
+                        showSection(data, 0, 0);
+                    } else {
+                        showChapterIntro(data, 0);
+                    }
+                }
+            } else {
+                var ci = activeSection.ci, si = activeSection.si;
+                if (si === null) {
+                    showChapterIntro(data, ci);
+                } else {
+                    showSection(data, ci, si);
+                }
+            }
+        }
+
+        function renderSidebar(data) {
+            var sb = document.getElementById('tnd-sidebar');
+            var html = '';
+            (data.chapters || []).forEach(function (ch, ci) {
+                var isActive = activeSection && activeSection.ci === ci;
+                html += '<div class="chapter' + (isActive ? ' expanded' : '') + '" data-ci="' + ci + '">';
+                html += '<div class="chapter-header">';
+                html += '<span class="chapter-icon"><span>' + (ch.icon || '📄') + '</span><span>' + esc(ch.title) + '</span></span>';
+                html += '<span class="chapter-arrow">›</span>';
+                html += '</div>';
+                html += '<div class="chapter-content">';
+                (ch.sections || []).forEach(function (sec, si) {
+                    var linkActive = activeSection && activeSection.ci === ci && activeSection.si === si;
+                    html += '<a href="#" class="article-link' + (linkActive ? ' active' : '') + '" data-ci="' + ci + '" data-si="' + si + '">';
+                    html += '<span class="article-icon">📄</span>';
+                    html += '<span>' + esc(sec.title) + '</span>';
+                    html += '</a>';
+                });
+                html += '</div></div>';
+            });
+            sb.innerHTML = html;
+
+            /* Chapter toggle */
+            sb.querySelectorAll('.chapter-header').forEach(function (hdr) {
+                hdr.addEventListener('click', function () {
+                    var ch = hdr.closest('.chapter');
+                    ch.classList.toggle('expanded');
+                });
+            });
+
+            /* Section link click */
+            sb.querySelectorAll('.article-link').forEach(function (a) {
+                a.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var ci = parseInt(a.dataset.ci, 10);
+                    var si = parseInt(a.dataset.si, 10);
+                    activeSection = { ci: ci, si: si };
+                    var data = cache[getLang()];
+                    if (data) {
+                        renderSidebar(data);
+                        showSection(data, ci, si);
+                    }
+                });
+            });
+        }
+
+        function showChapterIntro(data, ci) {
+            activeSection = { ci: ci, si: null };
+            var ch = data.chapters[ci];
+            var html = '<div class="breadcrumb">';
+            html += '<a href="index.html">Knowledge Center</a><span>›</span>';
+            html += '<span>Tendering</span><span>›</span>';
+            html += '<span>' + esc(ch.title) + '</span>';
+            html += '</div>';
+            if (ch.content) {
+                html += '<div class="odoo-content">' + ch.content + '</div>';
+            }
+            document.getElementById('tnd-content').innerHTML = html;
+        }
+
+        function showSection(data, ci, si) {
+            activeSection = { ci: ci, si: si };
+            var ch = data.chapters[ci];
+            var sec = ch.sections[si];
+            var html = '<div class="breadcrumb">';
+            html += '<a href="index.html">Knowledge Center</a><span>›</span>';
+            html += '<span>Tendering</span><span>›</span>';
+            html += '<span>' + esc(ch.title) + '</span><span>›</span>';
+            html += '<span>' + esc(sec.title) + '</span>';
+            html += '</div>';
+            html += '<h1 class="page-title">' + esc(sec.title) + '</h1>';
+            if (sec.content) {
+                html += '<div class="odoo-content">' + sec.content + '</div>';
+            }
+            (sec.subsections || []).forEach(function (sub) {
+                html += '<div class="content-section">';
+                html += '<h2 class="section-heading">' + esc(sub.title) + '</h2>';
+                if (sub.content) html += '<div class="odoo-content">' + sub.content + '</div>';
+                html += '</div>';
+            });
+            document.getElementById('tnd-content').innerHTML = html;
+            window.scrollTo(0, 0);
+        }
+
+        function esc(s) {
+            return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        }
+
+        /* Language switch — read from button text to avoid localStorage timing issues */
+        document.querySelectorAll('.language-selector button').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                activeSection = null;
+                load(btn.textContent.trim().toLowerCase());
+            });
+        });
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function () { load(getLang()); });
+        } else {
+            load(getLang());
+        }
+    }());
+    </script>
+</body>
+</html>

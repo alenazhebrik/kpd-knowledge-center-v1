@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPD Knowledge Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <!-- KPD logo: stylised K with blue diagonal accent + PD wordmark -->
+            <svg width="108" height="32" viewBox="0 0 108 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- K vertical bar -->
+                <rect x="0" y="1" width="4" height="28" rx="1.8" fill="#1e1b5e"/>
+                <!-- K upper arm -->
+                <path d="M3.8 16 L15 2" stroke="#1e1b5e" stroke-width="4.2" stroke-linecap="round"/>
+                <!-- K lower arm -->
+                <path d="M3.8 16 L15 30" stroke="#1e1b5e" stroke-width="4.2" stroke-linecap="round"/>
+                <!-- Blue diagonal accent (overlays lower-arm of K) -->
+                <path d="M8 22 L15 30" stroke="#6381E8" stroke-width="4.2" stroke-linecap="round"/>
+                <!-- PD in navy -->
+                <text x="22" y="24" font-family="Inter,-apple-system,BlinkMacSystemFont,sans-serif"
+                      font-weight="800" font-size="23" fill="#1e1b5e" letter-spacing="-0.3">PD</text>
+            </svg>
+        </div>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="user-avatar">AZ</div>
+                <span class="user-email">Logged in as alena.zhebryk@kpd.be</span>
+            </div>
+            <div class="language-selector">
+                <button class="active">NL</button>
+                <button>EN</button>
+                <button>FR</button>
+            </div>
+            <div class="support-wrapper">
+                <button class="support-btn" id="supportBtn" data-i18n="nav.support">Support</button>
+                <div class="support-dropdown" id="supportDropdown">
+                    <div class="support-section-label" data-i18n="nav.logmeinLabel">LogMeIn:</div>
+                    <div class="logmein-row">
+                        <div class="logmein-input-wrapper">
+                            <span class="logmein-pencil">✏</span>
+                            <input class="logmein-input" type="text" placeholder="Voer de code van 6 cijfers in" data-i18n-placeholder="nav.logmeinPlaceholder" maxlength="6" id="logmeinCode">
+                            <span class="logmein-required-dot"></span>
+                        </div>
+                        <button class="logmein-start-btn" id="logmeinStartBtn" data-i18n="nav.logmeinStart">START LOGMEIN</button>
+                    </div>
+                    <div class="support-section-label" data-i18n="nav.teamviewerLabel">Teamviewer:</div>
+                    <button class="teamviewer-btn" id="teamviewerStartBtn">
+                        <div class="tv-icon-wrap">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 17L3 12L7 7" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M3 12H21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M17 7L21 12L17 17" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span data-i18n="nav.teamviewerStart">Start Teamviewer</span>
+                    </button>
+                    <ul class="support-links-list">
+                        <li><a href="#" data-i18n="nav.shortcutApps">shortcut apps bureaulad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <button class="sign-out-btn" data-i18n="nav.signOut">Sign out</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div style="padding:0 20px 16px 24px; margin-bottom:8px; border-bottom:1px solid rgba(99,129,232,.08);">
+                <div style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:rgba(30,27,94,.35);" data-i18n="sidebar.modules">Modules</div>
+            </div>
+
+            <!-- General Settings -->
+            <div class="nav-section">
+                <div class="nav-item">
+                    <span class="nav-item-content"><span class="mod-icon" style="background:#E8EDFB;color:#6381E8">⚙</span><span data-i18n="sidebar.generalSettings">General Settings</span></span>
+                    <span class="nav-arrow">›</span>
+                </div>
+                <div class="nav-subitems">
+                    <a href="general-settings-manual.html" class="nav-subitem" data-i18n="sidebar.howToSetup">How to set up the system</a>
+                </div>
+            </div>
+
+            <!-- The Daily Report -->
+            <div class="nav-section">
+                <div class="nav-item">
+                    <span class="nav-item-content"><span class="mod-icon" style="background:#FEF0E6;color:#F5923E">⏱</span><span data-i18n="sidebar.dailyReport">The Daily Report</span></span>
+                    <span class="nav-arrow">›</span>
+                </div>
+                <div class="nav-subitems">
+                    <a href="daily-report-manual.html" class="nav-subitem" data-i18n="sidebar.manual">Manual</a>
+                </div>
+            </div>
+
+            <!-- E-Invoice -->
+            <div class="nav-section">
+                <div class="nav-item">
+                    <span class="nav-item-content"><span class="mod-icon" style="background:#EDE9FE;color:#7C3AED">✉</span><span data-i18n="sidebar.einvoice">E-Invoice</span></span>
+                    <span class="nav-arrow">›</span>
+                </div>
+                <div class="nav-subitems">
+                    <a href="einvoice-manual.html" class="nav-subitem" data-i18n="sidebar.manual">Manual</a>
+                </div>
+            </div>
+
+            <!-- Finance -->
+            <div class="nav-section">
+                <div class="nav-item">
+                    <span class="nav-item-content"><span class="mod-icon" style="background:#DCFCE7;color:#16A34A">€</span><span data-i18n="sidebar.finance">Finance</span></span>
+                    <span class="nav-arrow">›</span>
+                </div>
+                <div class="nav-subitems">
+                    <a href="finance-manual.html" class="nav-subitem" data-i18n="sidebar.manual">Manual</a>
+                    <a href="finance-release-notes.html" class="nav-subitem" data-i18n="sidebar.releaseNotes">Release Notes</a>
+                </div>
+            </div>
+
+            <!-- KPD Cloud -->
+            <div class="nav-section">
+                <div class="nav-item">
+                    <span class="nav-item-content"><span class="mod-icon" style="background:#E0F2FE;color:#0284C7">☁</span><span data-i18n="sidebar.kpdCloud">KPD Cloud</span></span>
+                    <span class="nav-arrow">›</span>
+                </div>
+                <div class="nav-subitems">
+                    <a href="kpd-cloud-manual.html" class="nav-subitem" data-i18n="sidebar.manual">Manual</a>
+                </div>
+            </div>
+
+            <!-- Logistics -->
+            <div class="nav-section">
+                <div class="nav-item">
+                    <span class="nav-item-content"><span class="mod-icon" style="background:#CCFBF1;color:#0D9488">⊞</span><span data-i18n="sidebar.logistics">Logistics</span></span>
+                    <span class="nav-arrow">›</span>
+                </div>
+                <div class="nav-subitems">
+                    <a href="logistics-manual.html" class="nav-subitem" data-i18n="sidebar.manual">Manual</a>
+                    <a href="logistics-release-notes.html" class="nav-subitem" data-i18n="sidebar.releaseNotes">Release Notes</a>
+                </div>
+            </div>
+
+            <!-- PEPPOL -->
+            <div class="nav-section">
+                <div class="nav-item">
+                    <span class="nav-item-content"><span class="mod-icon" style="background:#EDE9FE;color:#6D28D9">◈</span><span data-i18n="sidebar.peppol">PEPPOL</span></span>
+                    <span class="nav-arrow">›</span>
+                </div>
+                <div class="nav-subitems">
+                    <a href="peppol-manual.html" class="nav-subitem" data-i18n="sidebar.manual">Manual</a>
+                </div>
+            </div>
+
+            <!-- Project -->
+            <div class="nav-section">
+                <div class="nav-item">
+                    <span class="nav-item-content"><span class="mod-icon" style="background:#DBEAFE;color:#2563EB">◧</span><span data-i18n="sidebar.project">Project</span></span>
+                    <span class="nav-arrow">›</span>
+                </div>
+                <div class="nav-subitems">
+                    <a href="project-manual.html" class="nav-subitem" data-i18n="sidebar.manual">Manual</a>
+                    <a href="project-release-notes.html" class="nav-subitem" data-i18n="sidebar.releaseNotes">Release Notes</a>
+                </div>
+            </div>
+
+            <!-- Publican -->
+            <div class="nav-section">
+                <div class="nav-item">
+                    <span class="nav-item-content"><span class="mod-icon" style="background:#FCE7F3;color:#DB2777">◉</span><span data-i18n="sidebar.publican">Publican</span></span>
+                    <span class="nav-arrow">›</span>
+                </div>
+                <div class="nav-subitems">
+                    <a href="publican-manual.html" class="nav-subitem" data-i18n="sidebar.manual">Manual</a>
+                </div>
+            </div>
+
+            <!-- Real Estate -->
+            <div class="nav-section">
+                <div class="nav-item">
+                    <span class="nav-item-content"><span class="mod-icon" style="background:#FEF9C3;color:#CA8A04">⌂</span><span data-i18n="sidebar.realEstate">Real Estate</span></span>
+                    <span class="nav-arrow">›</span>
+                </div>
+                <div class="nav-subitems">
+                    <a href="real-estate-manual.html" class="nav-subitem" data-i18n="sidebar.manual">Manual</a>
+                    <a href="real-estate-release-notes.html" class="nav-subitem" data-i18n="sidebar.releaseNotes">Release Notes</a>
+                </div>
+            </div>
+
+            <!-- User Management -->
+            <div class="nav-section">
+                <div class="nav-item">
+                    <span class="nav-item-content"><span class="mod-icon" style="background:#F1F5F9;color:#475569">✦</span><span data-i18n="sidebar.userManagement">User Management</span></span>
+                    <span class="nav-arrow">›</span>
+                </div>
+                <div class="nav-subitems">
+                    <a href="user-management-manual.html" class="nav-subitem" data-i18n="sidebar.manual">Manual</a>
+                </div>
+            </div>
+
+            <!-- Tendering -->
+            <div class="nav-section">
+                <div class="nav-item">
+                    <span class="nav-item-content"><span class="mod-icon" style="background:#FEE2E2;color:#DC2626">▦</span><span data-i18n="sidebar.tendering">Tendering</span></span>
+                    <span class="nav-arrow">›</span>
+                </div>
+                <div class="nav-subitems">
+                    <a href="tendering-manual.html" class="nav-subitem" data-i18n="sidebar.manual">Manual</a>
+                    <a href="tendering-release-notes.html" class="nav-subitem" data-i18n="sidebar.releaseNotes">Release Notes</a>
+                    <a href="tendering-faq.html" class="nav-subitem" data-i18n="sidebar.faq">FAQ</a>
+                </div>
+            </div>
+
+            <!-- WIC -->
+            <div class="nav-section">
+                <div class="nav-item">
+                    <span class="nav-item-content"><span class="mod-icon" style="background:#EDE9FE;color:#7C3AED">⬡</span><span data-i18n="sidebar.wic">WIC</span></span>
+                    <span class="nav-arrow">›</span>
+                </div>
+                <div class="nav-subitems">
+                    <a href="wic-faq.html" class="nav-subitem" data-i18n="sidebar.faq">FAQ</a>
+                    <a href="wic-manual.html" class="nav-subitem" data-i18n="sidebar.manual">Manual</a>
+                    <a href="wicman.html" class="nav-subitem" data-i18n="sidebar.wicman">WICMan</a>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero -->
+            <div style="text-align:center;margin-bottom:12px;">
+                <span style="display:inline-block;background:var(--blue-pale);color:var(--blue);font-size:12px;font-weight:600;letter-spacing:.06em;padding:5px 14px;border-radius:20px;text-transform:uppercase;" data-i18n="home.badge">Help &amp; Documentation</span>
+            </div>
+            <h1 class="hero-title" data-i18n="home.heroTitle">Knowledge Center of KPD</h1>
+            <p style="text-align:center;color:rgba(30,27,94,.5);font-size:16px;margin-top:-20px;margin-bottom:28px;" data-i18n="home.heroSubtitle">Find answers, guides and tutorials for all KPD modules</p>
+
+            <!-- Search -->
+            <div class="search-container">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search for anything… try &quot;create project&quot;" data-i18n-placeholder="home.searchPlaceholder" autocomplete="off">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="tags-container">
+                <span class="tag" data-i18n="home.tagFinance">finance</span>
+                <span class="tag" data-i18n="home.tagTender">tender registration</span>
+                <span class="tag" data-i18n="home.tagProject">project creation</span>
+            </div>
+
+            <!-- Popular Topics -->
+            <h2 class="section-title" data-i18n="home.popularTopics">Popular topics</h2>
+            <div class="topics-grid">
+                <a href="tendering-manual.html" class="topic-card" data-topic-id="topic1">
+                    <div class="topic-icon" style="background:linear-gradient(135deg,#FEE2E2,#FECACA)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="topic-title">
+                        <span data-topic-title></span>
+                        <span class="topic-arrow">→</span>
+                    </div>
+                    <p class="topic-description" data-topic-desc></p>
+                </a>
+
+                <a href="project-manual.html" class="topic-card" data-topic-id="topic2">
+                    <div class="topic-icon" style="background:linear-gradient(135deg,#DBEAFE,#BFDBFE)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0H5m14 0h2M5 21H3M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 8v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="topic-title">
+                        <span data-topic-title></span>
+                        <span class="topic-arrow">→</span>
+                    </div>
+                    <p class="topic-description" data-topic-desc></p>
+                </a>
+
+                <a href="finance-manual.html" class="topic-card" data-topic-id="topic3">
+                    <div class="topic-icon" style="background:linear-gradient(135deg,#DCFCE7,#BBF7D0)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.93V18h-2v-1.07C9.39 16.57 8 15.39 8 14h2c0 .68.75 1 2 1s2-.32 2-1c0-.72-.66-1-2.34-1.34C9.82 12.3 8 11.63 8 10c0-1.39 1.39-2.57 3-2.93V6h2v1.07c1.61.36 3 1.54 3 2.93h-2c0-.68-.75-1-2-1s-2 .32-2 1c0 .72.66 1 2.34 1.34C14.18 11.7 16 12.37 16 14c0 1.39-1.39 2.57-3 2.93z" fill="#16A34A"/>
+                        </svg>
+                    </div>
+                    <div class="topic-title">
+                        <span data-topic-title></span>
+                        <span class="topic-arrow">→</span>
+                    </div>
+                    <p class="topic-description" data-topic-desc></p>
+                </a>
+
+                <a href="user-management-manual.html" class="topic-card" data-topic-id="topic4">
+                    <div class="topic-icon" style="background:linear-gradient(135deg,#F1F5F9,#E2E8F0)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zm8 0a3 3 0 110-6 3 3 0 010 6zm4 10v-2a3 3 0 00-3-3" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="topic-title">
+                        <span data-topic-title></span>
+                        <span class="topic-arrow">→</span>
+                    </div>
+                    <p class="topic-description" data-topic-desc></p>
+                </a>
+
+                <a href="logistics-manual.html" class="topic-card" data-topic-id="topic5">
+                    <div class="topic-icon" style="background:linear-gradient(135deg,#CCFBF1,#99F6E4)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8zM5.5 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm13 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="topic-title">
+                        <span data-topic-title></span>
+                        <span class="topic-arrow">→</span>
+                    </div>
+                    <p class="topic-description" data-topic-desc></p>
+                </a>
+
+                <a href="einvoice-manual.html" class="topic-card" data-topic-id="topic6">
+                    <div class="topic-icon" style="background:linear-gradient(135deg,#EDE9FE,#DDD6FE)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#7C3AED"/>
+                        </svg>
+                    </div>
+                    <div class="topic-title">
+                        <span data-topic-title></span>
+                        <span class="topic-arrow">→</span>
+                    </div>
+                    <p class="topic-description" data-topic-desc></p>
+                </a>
+            </div>
+
+            <!-- Watch Tutorials -->
+            <div class="featured-section">
+                <h2 class="featured-title" data-i18n="home.featuredTitle">Watch our tutorials</h2>
+                <p class="featured-subtitle" data-i18n="home.featuredSubtitle">Our consultants create step-by-step video guides of how to work with KPD modules</p>
+                <a href="media-library.html" class="featured-button" data-i18n="home.featuredButton">Media Library</a>
+                <div class="featured-illustration">
+                    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Screen / monitor -->
+                        <rect x="30" y="50" width="140" height="95" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                        <!-- Screen glow / content lines -->
+                        <rect x="46" y="68" width="80" height="7" rx="3.5" fill="rgba(99,129,232,0.6)"/>
+                        <rect x="46" y="82" width="56" height="6" rx="3" fill="rgba(255,255,255,0.25)"/>
+                        <rect x="46" y="95" width="68" height="6" rx="3" fill="rgba(255,255,255,0.18)"/>
+                        <rect x="46" y="108" width="44" height="6" rx="3" fill="rgba(255,255,255,0.18)"/>
+                        <!-- Play button circle -->
+                        <circle cx="152" cy="95" r="22" fill="rgba(99,129,232,0.85)"/>
+                        <path d="M147 87 L162 95 L147 103 Z" fill="white"/>
+                        <!-- Stand -->
+                        <rect x="87" y="145" width="26" height="8" rx="4" fill="rgba(255,255,255,0.15)"/>
+                        <rect x="75" y="153" width="50" height="5" rx="2.5" fill="rgba(255,255,255,0.1)"/>
+                        <!-- Decorative dots -->
+                        <circle cx="165" cy="60" r="4" fill="rgba(111,160,251,0.5)"/>
+                        <circle cx="40" cy="155" r="3" fill="rgba(99,129,232,0.4)"/>
+                        <circle cx="175" cy="145" r="5" fill="rgba(111,160,251,0.3)"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- What's New -->
+            <h2 class="section-title" data-i18n="home.whatsNew">What's new</h2>
+            <div class="whats-new-grid">
+                <a href="aceve-news.html" class="news-card">
+                    <h3 class="news-title" data-i18n="home.news1Title">KPD joins ACEVE</h3>
+                    <p class="news-subtitle" data-i18n="home.news1Subtitle">Exciting news! KPD has officially joined ACEVE, marking a significant milestone in our journey to provide even better construction software solutions.</p>
+                </a>
+
+                <a href="#" class="news-card">
+                    <h3 class="news-title" data-i18n="home.news2Title">KPD leverages AI</h3>
+                    <p class="news-subtitle" data-i18n="home.news2Subtitle">Discover how KPD is integrating AI technology to enhance productivity, streamline workflows, and deliver smarter insights for construction projects.
+                    </p>
+                </a>
+            </div>
+
+            <!-- Contact -->
+            <div class="contact-section">
+                <h2 class="contact-title" data-i18n="home.contactTitle">Still have questions?</h2>
+                <a href="mailto:helpdesk@kpd.be?subject=Question%20from%20Knowledge%20Center" class="contact-button" data-i18n="home.contactButton">Contact us</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/topics.js"></script>
+</body>
+</html>

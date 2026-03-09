@@ -1,0 +1,73 @@
+{
+  "nav": {
+    "support": "Support",
+    "logmeinLabel": "LogMeIn:",
+    "logmeinPlaceholder": "Enter 6-digit code",
+    "logmeinStart": "START LOGMEIN",
+    "teamviewerLabel": "Teamviewer:",
+    "teamviewerStart": "Start Teamviewer",
+    "shortcutApps": "shortcut apps desktop",
+    "signOut": "Sign out"
+  },
+  "sidebar": {
+    "modules": "Modules",
+    "generalSettings": "General Settings",
+    "dailyReport": "The Daily Report",
+    "einvoice": "E-Invoice",
+    "finance": "Finance",
+    "kpdCloud": "KPD Cloud",
+    "logistics": "Logistics",
+    "peppol": "PEPPOL",
+    "project": "Project",
+    "publican": "Publican",
+    "realEstate": "Real Estate",
+    "userManagement": "User Management",
+    "tendering": "Tendering",
+    "wic": "WIC",
+    "manual": "Manual",
+    "releaseNotes": "Release Notes",
+    "faq": "FAQ",
+    "howToSetup": "How to set up the system",
+    "wicman": "WICMan"
+  },
+  "manualNav": {
+    "backLink": "Back to Knowledge Center"
+  },
+  "home": {
+    "badge": "Help & Documentation",
+    "heroTitle": "Knowledge Center of KPD",
+    "heroSubtitle": "Find answers, guides and tutorials for all KPD modules",
+    "searchPlaceholder": "Search for anything… try \"create project\"",
+    "tagFinance": "finance",
+    "tagTender": "tender registration",
+    "tagProject": "project creation",
+    "popularTopics": "Popular topics",
+    "featuredTitle": "Watch our tutorials",
+    "featuredSubtitle": "Our consultants create step-by-step video guides of how to work with KPD modules",
+    "featuredButton": "Media Library",
+    "whatsNew": "What's new",
+    "news1Title": "KPD joins ACEVE",
+    "news1Subtitle": "Exciting news! KPD has officially joined ACEVE, marking a significant milestone in our journey to provide even better construction software solutions.",
+    "news2Title": "KPD leverages AI",
+    "news2Subtitle": "Discover how KPD is integrating AI technology to enhance productivity, streamline workflows, and deliver smarter insights for construction projects.",
+    "contactTitle": "Still have questions?",
+    "contactButton": "Contact us"
+  },
+  "media": {
+    "backLink": "Back to Knowledge Center",
+    "pageTitle": "Media Library",
+    "breadcrumbHome": "Knowledge Center",
+    "breadcrumbPage": "Media Library",
+    "subtitle1": "Video guides, webinar recordings and product demos for all KPD modules.",
+    "subtitle2": "Click any video to watch it on YouTube.",
+    "logistics": "DEMO Logistics",
+    "tendering": "DEMO Tendering",
+    "timesheet": "DEMO Timesheet App",
+    "invoice": "DEMO Invoice Approval",
+    "logisticsCount": "3 videos",
+    "tenderingCount": "4 videos",
+    "timesheetCount": "1 video",
+    "invoiceCount": "1 video",
+    "watchYoutube": "Watch on YouTube"
+  }
+}

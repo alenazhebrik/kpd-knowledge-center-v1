@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPD Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:      #1e1b5e;
+  --blue:      #6381E8;
+  --blue-pale: #EEF3FF;
+  --bg:        #F3F8FF;
+  --border:    rgba(99,129,232,0.2);
+  --text:      #1e1b5e;
+  --muted:     rgba(30,27,94,0.55);
+  --font:      'Inter', -apple-system, sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:var(--font); background:var(--bg); color:var(--text); min-height:100vh; }
+
+/* Header */
+.admin-header {
+  height:56px; background:var(--navy);
+  display:flex; align-items:center; padding:0 24px; gap:12px;
+}
+.admin-header .brand { font-weight:800; font-size:17px; color:white; letter-spacing:-.3px; }
+.admin-header .pill {
+  background:rgba(255,255,255,.15); color:rgba(255,255,255,.9);
+  font-size:11px; font-weight:600; padding:2px 10px; border-radius:12px; letter-spacing:.04em;
+}
+
+/* Tabs */
+.tabs { background:white; border-bottom:1px solid var(--border); padding:0 24px; display:flex; }
+.tab-btn {
+  padding:14px 20px; font:500 13px/1 var(--font); color:var(--muted);
+  background:none; border:none; cursor:pointer;
+  border-bottom:2px solid transparent; margin-bottom:-1px;
+}
+.tab-btn.active  { color:var(--blue); border-bottom-color:var(--blue); }
+.tab-btn:hover:not(.active) { color:var(--text); }
+
+/* Content */
+.content { max-width:920px; margin:0 auto; padding:32px 24px; }
+.panel { display:none; }
+.panel.active { display:block; }
+
+/* Panel header */
+.panel-header {
+  display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;
+}
+.panel-title { font-size:1.15rem; font-weight:700; }
+
+/* Buttons */
+.btn {
+  padding:8px 16px; border-radius:6px; font:500 13px var(--font);
+  cursor:pointer; border:1px solid transparent; transition:background .15s;
+}
+.btn-primary   { background:var(--blue); color:white; }
+.btn-primary:hover  { background:#4f6dd4; }
+.btn-secondary { background:white; color:var(--navy); border-color:var(--border); }
+.btn-secondary:hover { background:var(--blue-pale); }
+.btn-danger    { background:white; color:#dc2626; border-color:#fecaca; }
+.btn-danger:hover  { background:#fef2f2; }
+.btn-sm { padding:5px 11px; font-size:12px; }
+.btn-row { display:flex; gap:8px; }
+
+/* Entry cards */
+.entry-card {
+  background:white; border:1px solid var(--border);
+  border-radius:8px; margin-bottom:10px; overflow:hidden;
+}
+.entry-header {
+  padding:13px 18px; display:flex; align-items:center;
+  justify-content:space-between; cursor:pointer; user-select:none;
+}
+.entry-header:hover { background:var(--blue-pale); }
+.entry-label { font-weight:600; font-size:14px; }
+.entry-meta  { font-size:12px; color:var(--muted); margin-left:10px; }
+.entry-body  {
+  display:none; padding:20px; border-top:1px solid var(--border); background:#fafbff;
+}
+.entry-card.open .entry-body { display:block; }
+.entry-arrow { transition:transform .2s; color:var(--muted); font-size:18px; }
+.entry-card.open .entry-arrow { transform:rotate(90deg); }
+
+/* Form */
+.form-row { margin-bottom:14px; }
+.form-row label {
+  display:block; font-size:11px; font-weight:700; color:var(--muted);
+  margin-bottom:4px; text-transform:uppercase; letter-spacing:.05em;
+}
+.form-row input, .form-row textarea {
+  width:100%; padding:8px 12px; border:1px solid var(--border); border-radius:6px;
+  font:400 13px var(--font); color:var(--text); background:white; outline:none; resize:vertical;
+}
+.form-row input:focus, .form-row textarea:focus {
+  border-color:var(--blue); box-shadow:0 0 0 3px rgba(99,129,232,.12);
+}
+.form-row textarea       { min-height:100px; }
+.form-row textarea.short { min-height:64px; }
+.grid-2  { display:grid; grid-template-columns:1fr 1fr;   gap:12px; }
+.grid-3  { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+.grid-icon { display:grid; grid-template-columns:72px 1fr; gap:12px; }
+
+/* Section inside a WIC chapter */
+.section-card {
+  background:var(--blue-pale); border:1px solid var(--border);
+  border-radius:6px; margin-bottom:8px; padding:14px;
+}
+.section-card-header {
+  display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;
+}
+.section-label { font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; }
+
+/* Empty state */
+.empty-state { font-size:14px; color:var(--muted); padding:8px 0; }
+
+/* Status toast */
+.toast {
+  position:fixed; bottom:24px; right:24px;
+  padding:11px 20px; border-radius:8px; font:600 13px var(--font);
+  z-index:999; opacity:0; pointer-events:none; transition:opacity .25s;
+}
+.toast.ok  { background:#dcfce7; color:#166534; border:1px solid #bbf7d0; }
+.toast.err { background:#fef2f2; color:#991b1b; border:1px solid #fecaca; }
+.toast.show { opacity:1; }
+
+/* Divider */
+.divider { height:1px; background:var(--border); margin:16px 0; }
+</style>
+</head>
+<body>
+
+<header class="admin-header">
+  <div class="brand">KPD</div>
+  <span class="pill">ADMIN PANEL</span>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" id="tab-rn"     onclick="showTab('rn',this)">📋 Release Notes</button>
+  <button class="tab-btn"        id="tab-wic"    onclick="showTab('wic',this)">🔧 WIC Manual</button>
+  <button class="tab-btn"        id="tab-topics" onclick="showTab('topics',this)">⭐ Popular Topics</button>
+</div>
+
+<div class="content">
+
+  <!-- ── Release Notes ──────────────────────────────────── -->
+  <div id="panel-rn" class="panel active">
+    <div class="panel-header">
+      <div class="panel-title">Tendering Release Notes</div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="addRN()">+ Add Entry</button>
+        <button class="btn btn-primary"   onclick="saveRN()">💾 Save All</button>
+      </div>
+    </div>
+    <div id="rn-list"></div>
+  </div>
+
+  <!-- ── WIC Manual ─────────────────────────────────────── -->
+  <div id="panel-wic" class="panel">
+    <div class="panel-header">
+      <div class="panel-title">WIC Manual Chapters</div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="addChapter()">+ Add Chapter</button>
+        <button class="btn btn-primary"   onclick="saveWIC()">💾 Save All</button>
+      </div>
+    </div>
+    <div id="wic-list"></div>
+  </div>
+
+  <!-- ── Popular Topics ─────────────────────────────────── -->
+  <div id="panel-topics" class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Popular Topics</div>
+      <button class="btn btn-primary" onclick="saveTopics()">💾 Save All</button>
+    </div>
+    <div id="topics-list"></div>
+  </div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+'use strict';
+
+/* ── State ─────────────────────────────────────────────── */
+var rnData     = [];
+var wicData    = [];
+var topicsData = [];
+
+/* ── Tabs ──────────────────────────────────────────────── */
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('panel-' + id).classList.add('active');
+}
+
+/* ── Toast ─────────────────────────────────────────────── */
+function toast(msg, isErr) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + (isErr ? 'err' : 'ok');
+  setTimeout(function(){ el.classList.remove('show'); }, 2600);
+}
+
+/* ── API ───────────────────────────────────────────────── */
+async function apiGet(path) {
+  const r = await fetch(path);
+  return r.json();
+}
+async function apiPost(path, data) {
+  const r = await fetch(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data, null, 2)
+  });
+  return r.ok;
+}
+
+/* ── Escape HTML ───────────────────────────────────────── */
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/* ── Toggle card ───────────────────────────────────────── */
+function toggleCard(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+/* ═══════════════════════════════════════════════════════
+   RELEASE NOTES
+   ═══════════════════════════════════════════════════════ */
+
+async function loadRN() {
+  rnData = await apiGet('/admin/api/release-notes');
+  renderRN();
+}
+
+function renderRN() {
+  var list = document.getElementById('rn-list');
+  if (!rnData.length) {
+    list.innerHTML = '<p class="empty-state">No entries yet. Click "+ Add Entry" to create the first release note.</p>';
+    return;
+  }
+  list.innerHTML = rnData.map(rnCard).join('');
+}
+
+function rnCard(e, i) {
+  return '<div class="entry-card" id="rn-' + i + '">' +
+    '<div class="entry-header" onclick="toggleCard(\'rn-' + i + '\')">' +
+      '<div>' +
+        '<span class="entry-label">' + (e.version ? 'v' + esc(e.version) : 'New Entry') + '</span>' +
+        '<span class="entry-meta">' + esc(e.date || '') + '</span>' +
+      '</div>' +
+      '<div class="btn-row">' +
+        '<button class="btn btn-danger btn-sm" onclick="deleteRN(event,' + i + ')">Delete</button>' +
+        '<span class="entry-arrow">›</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="entry-body">' +
+      '<div class="grid-2">' +
+        '<div class="form-row"><label>Version</label>' +
+          '<input value="' + esc(e.version || '') + '" placeholder="e.g. 2.4.1"' +
+          ' oninput="rnData[' + i + '].version=this.value;rnRefresh(' + i + ')">' +
+        '</div>' +
+        '<div class="form-row"><label>Release Date</label>' +
+          '<input type="date" value="' + esc(e.date || '') + '"' +
+          ' oninput="rnData[' + i + '].date=this.value;rnRefresh(' + i + ')">' +
+        '</div>' +
+      '</div>' +
+      '<div class="form-row"><label>Content — NL &nbsp;<small style="font-weight:400;text-transform:none">(HTML supported)</small></label>' +
+        '<textarea oninput="rnData[' + i + '].nl=this.value">' + esc(e.nl || '') + '</textarea>' +
+      '</div>' +
+      '<div class="form-row"><label>Content — EN &nbsp;<small style="font-weight:400;text-transform:none">(HTML supported)</small></label>' +
+        '<textarea oninput="rnData[' + i + '].en=this.value">' + esc(e.en || '') + '</textarea>' +
+      '</div>' +
+      '<div class="form-row"><label>Content — FR &nbsp;<small style="font-weight:400;text-transform:none">(HTML supported)</small></label>' +
+        '<textarea oninput="rnData[' + i + '].fr=this.value">' + esc(e.fr || '') + '</textarea>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function rnRefresh(i) {
+  var card = document.getElementById('rn-' + i);
+  if (!card) return;
+  card.querySelector('.entry-label').textContent = rnData[i].version ? 'v' + rnData[i].version : 'New Entry';
+  card.querySelector('.entry-meta').textContent  = rnData[i].date || '';
+}
+
+function addRN() {
+  rnData.unshift({ version: '', date: '', nl: '', en: '', fr: '' });
+  renderRN();
+  document.getElementById('rn-0').classList.add('open');
+  document.getElementById('rn-0').querySelector('input').focus();
+}
+
+function deleteRN(e, i) {
+  e.stopPropagation();
+  if (!confirm('Delete this release note entry?')) return;
+  rnData.splice(i, 1);
+  renderRN();
+}
+
+async function saveRN() {
+  var ok = await apiPost('/admin/api/release-notes', rnData);
+  toast(ok ? '✓ Release notes saved!' : '✗ Error saving — check server', !ok);
+}
+
+/* ═══════════════════════════════════════════════════════
+   WIC CHAPTERS
+   ═══════════════════════════════════════════════════════ */
+
+async function loadWIC() {
+  wicData = await apiGet('/admin/api/chapters');
+  renderWIC();
+}
+
+function renderWIC() {
+  var list = document.getElementById('wic-list');
+  if (!wicData.length) {
+    list.innerHTML = '<p class="empty-state">No chapters yet. Click "+ Add Chapter" to get started.</p>';
+    return;
+  }
+  list.innerHTML = wicData.map(wicCard).join('');
+}
+
+function wicCard(ch, ci) {
+  var sections = (ch.sections || []).map(function(s, si) {
+    return '<div class="section-card">' +
+      '<div class="section-card-header">' +
+        '<span class="section-label">Section ' + (si + 1) + '</span>' +
+        '<button class="btn btn-danger btn-sm" onclick="deleteSection(event,' + ci + ',' + si + ')">Delete</button>' +
+      '</div>' +
+      '<div class="form-row"><label>Title</label>' +
+        '<input value="' + esc(s.title || '') + '"' +
+        ' oninput="wicData[' + ci + '].sections[' + si + '].title=this.value">' +
+      '</div>' +
+      '<div class="form-row" style="margin:0"><label>Content &nbsp;<small style="font-weight:400;text-transform:none">(HTML supported)</small></label>' +
+        '<textarea oninput="wicData[' + ci + '].sections[' + si + '].content=this.value">' + esc(s.content || '') + '</textarea>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  return '<div class="entry-card" id="wic-' + ci + '">' +
+    '<div class="entry-header" onclick="toggleCard(\'wic-' + ci + '\')">' +
+      '<span class="entry-label">' + esc(ch.icon || '📁') + ' ' + esc(ch.title || 'New Chapter') + '</span>' +
+      '<div class="btn-row">' +
+        '<button class="btn btn-danger btn-sm" onclick="deleteChapter(event,' + ci + ')">Delete</button>' +
+        '<span class="entry-arrow">›</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="entry-body">' +
+      '<div class="grid-icon" style="margin-bottom:14px">' +
+        '<div class="form-row" style="margin:0"><label>Icon</label>' +
+          '<input value="' + esc(ch.icon || '') + '" style="text-align:center;font-size:20px"' +
+          ' oninput="wicData[' + ci + '].icon=this.value;wicRefresh(' + ci + ')">' +
+        '</div>' +
+        '<div class="form-row" style="margin:0"><label>Chapter Title</label>' +
+          '<input value="' + esc(ch.title || '') + '"' +
+          ' oninput="wicData[' + ci + '].title=this.value;wicRefresh(' + ci + ')">' +
+        '</div>' +
+      '</div>' +
+      '<div id="wic-sections-' + ci + '">' + sections + '</div>' +
+      '<button class="btn btn-secondary btn-sm" style="margin-top:6px"' +
+        ' onclick="addSection(' + ci + ')">+ Add Section</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function wicRefresh(ci) {
+  var card = document.getElementById('wic-' + ci);
+  if (!card) return;
+  card.querySelector('.entry-label').textContent =
+    (wicData[ci].icon || '📁') + ' ' + (wicData[ci].title || 'New Chapter');
+}
+
+function addChapter() {
+  wicData.push({ id: 'ch' + Date.now(), icon: '📁', title: '', sections: [] });
+  renderWIC();
+  var ci = wicData.length - 1;
+  document.getElementById('wic-' + ci).classList.add('open');
+  document.getElementById('wic-' + ci).querySelectorAll('input')[1].focus();
+}
+
+function deleteChapter(e, ci) {
+  e.stopPropagation();
+  if (!confirm('Delete this chapter and all its sections?')) return;
+  wicData.splice(ci, 1);
+  renderWIC();
+}
+
+function addSection(ci) {
+  if (!wicData[ci].sections) wicData[ci].sections = [];
+  wicData[ci].sections.push({ id: 's' + Date.now(), title: '', content: '' });
+  renderWIC();
+  document.getElementById('wic-' + ci).classList.add('open');
+}
+
+function deleteSection(e, ci, si) {
+  e.stopPropagation();
+  wicData[ci].sections.splice(si, 1);
+  renderWIC();
+  document.getElementById('wic-' + ci).classList.add('open');
+}
+
+async function saveWIC() {
+  var ok = await apiPost('/admin/api/chapters', wicData);
+  toast(ok ? '✓ WIC chapters saved!' : '✗ Error saving — check server', !ok);
+}
+
+/* ═══════════════════════════════════════════════════════
+   POPULAR TOPICS
+   ═══════════════════════════════════════════════════════ */
+
+async function loadTopics() {
+  topicsData = await apiGet('/admin/api/topics');
+  renderTopics();
+}
+
+function renderTopics() {
+  var list = document.getElementById('topics-list');
+  if (!topicsData.length) {
+    list.innerHTML = '<p class="empty-state">No topics found.</p>';
+    return;
+  }
+  list.innerHTML = topicsData.map(topicCard).join('');
+}
+
+function topicCard(t, i) {
+  var enTitle = (t.title && t.title.en) ? t.title.en : 'Topic ' + (i + 1);
+  return '<div class="entry-card" id="topic-' + i + '">' +
+    '<div class="entry-header" onclick="toggleCard(\'topic-' + i + '\')">' +
+      '<span class="entry-label">' + esc(enTitle) + '</span>' +
+      '<span class="entry-arrow">›</span>' +
+    '</div>' +
+    '<div class="entry-body">' +
+      '<div class="form-row"><label>Link (href)</label>' +
+        '<input value="' + esc(t.href || '') + '" placeholder="e.g. tendering-manual.html"' +
+        ' oninput="topicsData[' + i + '].href=this.value">' +
+      '</div>' +
+      '<div class="grid-3">' +
+        '<div class="form-row"><label>Title — NL</label>' +
+          '<input value="' + esc((t.title && t.title.nl) || '') + '"' +
+          ' oninput="setTT(' + i + ',\'nl\',this.value)">' +
+        '</div>' +
+        '<div class="form-row"><label>Title — EN</label>' +
+          '<input value="' + esc((t.title && t.title.en) || '') + '"' +
+          ' oninput="setTT(' + i + ',\'en\',this.value);topicRefresh(' + i + ')">' +
+        '</div>' +
+        '<div class="form-row"><label>Title — FR</label>' +
+          '<input value="' + esc((t.title && t.title.fr) || '') + '"' +
+          ' oninput="setTT(' + i + ',\'fr\',this.value)">' +
+        '</div>' +
+      '</div>' +
+      '<div class="grid-3">' +
+        '<div class="form-row" style="margin:0"><label>Description — NL</label>' +
+          '<textarea class="short" oninput="setTD(' + i + ',\'nl\',this.value)">' + esc((t.desc && t.desc.nl) || '') + '</textarea>' +
+        '</div>' +
+        '<div class="form-row" style="margin:0"><label>Description — EN</label>' +
+          '<textarea class="short" oninput="setTD(' + i + ',\'en\',this.value)">' + esc((t.desc && t.desc.en) || '') + '</textarea>' +
+        '</div>' +
+        '<div class="form-row" style="margin:0"><label>Description — FR</label>' +
+          '<textarea class="short" oninput="setTD(' + i + ',\'fr\',this.value)">' + esc((t.desc && t.desc.fr) || '') + '</textarea>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function setTT(i, lang, val) {
+  if (!topicsData[i].title) topicsData[i].title = {};
+  topicsData[i].title[lang] = val;
+}
+function setTD(i, lang, val) {
+  if (!topicsData[i].desc) topicsData[i].desc = {};
+  topicsData[i].desc[lang] = val;
+}
+function topicRefresh(i) {
+  var card = document.getElementById('topic-' + i);
+  if (!card) return;
+  card.querySelector('.entry-label').textContent =
+    (topicsData[i].title && topicsData[i].title.en) || 'Topic ' + (i + 1);
+}
+
+async function saveTopics() {
+  var ok = await apiPost('/admin/api/topics', topicsData);
+  toast(ok ? '✓ Topics saved!' : '✗ Error saving — check server', !ok);
+}
+
+/* ── Init ──────────────────────────────────────────────── */
+Promise.all([loadRN(), loadWIC(), loadTopics()]);
+</script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPD joins ACEVE - KPD Knowledge Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/manual.css">
+    <style>
+        /* multilingual sections */
+        [data-lang]             { display: none; }
+        [data-lang].lang-active { display: block; }
+
+        .article-category {
+            display: inline-block;
+            background: var(--blue-pale);
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+        .article-title {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.2;
+            margin: 0 0 12px;
+        }
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 36px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        .article-meta .meta-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--border); }
+        .article-body h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 36px 0 12px;
+        }
+        .article-body h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 24px 0 8px;
+        }
+        .article-body p {
+            font-size: 15px;
+            line-height: 1.75;
+            color: var(--text);
+            margin: 0 0 16px;
+        }
+        .article-body ul {
+            margin: 0 0 20px 0;
+            padding-left: 20px;
+        }
+        .article-body ul li {
+            font-size: 15px;
+            line-height: 1.75;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .article-highlight {
+            background: var(--blue-pale);
+            border-left: 3px solid var(--blue);
+            border-radius: 0 8px 8px 0;
+            padding: 16px 20px;
+            margin: 24px 0;
+            font-style: italic;
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--navy);
+        }
+        .article-contact {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-top: 40px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .article-contact a { color: var(--blue); text-decoration: none; }
+        .article-contact a:hover { text-decoration: underline; }
+        .kv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .kv-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+        .kv-card strong {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+        .kv-card span {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        @media (max-width: 600px) {
+            .kv-grid { grid-template-columns: 1fr; }
+            .article-title { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── Header ─────────────────────────────────────────────── -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <svg width="108" height="32" viewBox="0 0 108 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="1" width="4" height="28" rx="1.8" fill="#1e1b5e"/>
+                <path d="M3.8 16 L15 2" stroke="#1e1b5e" stroke-width="4.2" stroke-linecap="round"/>
+                <path d="M3.8 16 L15 30" stroke="#1e1b5e" stroke-width="4.2" stroke-linecap="round"/>
+                <path d="M8 22 L15 30" stroke="#6381E8" stroke-width="4.2" stroke-linecap="round"/>
+                <text x="22" y="24" font-family="Inter,-apple-system,BlinkMacSystemFont,sans-serif"
+                      font-weight="800" font-size="23" fill="#1e1b5e" letter-spacing="-0.3">PD</text>
+            </svg>
+        </a>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="user-avatar">AZ</div>
+                <span class="user-email">Logged in as alena.zhebryk@kpd.be</span>
+            </div>
+            <div class="language-selector">
+                <button>NL</button>
+                <button>EN</button>
+                <button>FR</button>
+            </div>
+            <div class="support-wrapper">
+                <button class="support-btn" id="supportBtn" data-i18n="nav.support">Support</button>
+                <div class="support-dropdown" id="supportDropdown">
+                    <div class="support-section-label" data-i18n="nav.logmeinLabel">LogMeIn:</div>
+                    <div class="logmein-row">
+                        <div class="logmein-input-wrapper">
+                            <span class="logmein-pencil">✏</span>
+                            <input class="logmein-input" type="text" placeholder="Voer de code van 6 cijfers in" data-i18n-placeholder="nav.logmeinPlaceholder" maxlength="6" id="logmeinCode">
+                            <span class="logmein-required-dot"></span>
+                        </div>
+                        <button class="logmein-start-btn" id="logmeinStartBtn" data-i18n="nav.logmeinStart">START LOGMEIN</button>
+                    </div>
+                    <div class="support-section-label" data-i18n="nav.teamviewerLabel">Teamviewer:</div>
+                    <button class="teamviewer-btn" id="teamviewerStartBtn">
+                        <div class="tv-icon-wrap">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 17L3 12L7 7" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M3 12H21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M17 7L21 12L17 17" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span data-i18n="nav.teamviewerStart">Start Teamviewer</span>
+                    </button>
+                    <ul class="support-links-list">
+                        <li><a href="#" data-i18n="nav.shortcutApps">shortcut apps bureaulad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <button class="sign-out-btn" data-i18n="nav.signOut">Sign out</button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- ── Sidebar ──────────────────────────────────────────── -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="back-link">
+                    <span>←</span>
+                    <span data-i18n="manualNav.backLink">Back to Knowledge Center</span>
+                </a>
+                <div class="sidebar-title">
+                    <span>📰</span>
+                    <span data-lang="nl">Bedrijfsnieuws</span>
+                    <span data-lang="en">Company News</span>
+                    <span data-lang="fr">Actualités</span>
+                </div>
+            </div>
+
+            <nav style="padding: 8px 0;">
+                <a href="#article-top" style="display:flex;align-items:center;gap:10px;padding:9px 24px;font-size:13px;color:var(--text-muted);text-decoration:none;border-left:3px solid var(--blue);background:var(--blue-pale);font-weight:600;color:var(--blue);">
+                    <span data-lang="nl">KPD treedt toe tot Aceve</span>
+                    <span data-lang="en">KPD joins Aceve</span>
+                    <span data-lang="fr">KPD rejoint Aceve</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- ── Main Content ──────────────────────────────────────── -->
+        <main class="main-content" id="article-top">
+
+            <!-- ══ ENGLISH ══════════════════════════════════════════ -->
+            <article data-lang="en">
+                <span class="article-category">Company News</span>
+                <h1 class="article-title">KPD Joins Aceve: A Stronger Platform for the Construction Sector</h1>
+                <div class="article-meta">
+                    <span>December 3, 2025</span>
+                    <span class="meta-dot"></span>
+                    <span>KPD</span>
+                </div>
+
+                <div class="article-body">
+                    <p>KPD has officially joined Aceve, a European market leader in software for installation, construction, and technical service companies. This strategic move strengthens KPD's position in the Benelux region and contributes to building an integrated software platform for the construction industry.</p>
+
+                    <h2>What This Means for Customers</h2>
+
+                    <div class="kv-grid">
+                        <div class="kv-card">
+                            <strong>Business as Usual</strong>
+                            <span>Customers will continue using all KPD modules and applications without interruption. Teams, services, and processes remain unchanged during the transition.</span>
+                        </div>
+                        <div class="kv-card">
+                            <strong>Enhanced Innovation Capacity</strong>
+                            <span>The partnership provides the scale needed to accelerate KPD's development roadmap — estimating, project management, logistics, financial control, integrations, automation, and AI.</span>
+                        </div>
+                        <div class="kv-card">
+                            <strong>Stronger European Foundation</strong>
+                            <span>Together, KPD and Aceve form a software group with combined regional revenue exceeding 100 million euros, bringing deep construction and installation expertise.</span>
+                        </div>
+                        <div class="kv-card">
+                            <strong>Future-Proof Operations</strong>
+                            <span>The broader product portfolio and additional expertise ensure long-term stability, continuity, and sustained innovation for customers.</span>
+                        </div>
+                    </div>
+
+                    <h2>Leadership and Vision</h2>
+                    <p>Niels Decraene assumes the role of CEO, bringing years of international experience building and leading go-to-market teams at leading software and SaaS companies. His background includes developing activities across Europe and scaling organizations in competitive, technology-driven markets.</p>
+
+                    <div class="article-highlight">
+                        "Supporting construction companies with software that makes complex processes manageable and strengthens project control."
+                    </div>
+
+                    <p>Under his direction, KPD aims to transform into a modern, scalable and future-oriented software partner. The strategy prioritizes modular platforms, strong workflows, and integrated solution ecosystems. Digitalization succeeds when software evolves alongside modern construction project realities — from tendering through financial follow-up and execution.</p>
+
+                    <h2>Role Within Aceve</h2>
+                    <p>Supported by EQT Private Equity, KPD's integration represents a strategic acceleration. This collaboration creates measurable benefits:</p>
+                    <ul>
+                        <li>Increased scale for roadmap acceleration</li>
+                        <li>Targeted investments across key operational areas</li>
+                        <li>Faster innovation in integrations and automation</li>
+                        <li>Access to complementary solutions within the Aceve group</li>
+                    </ul>
+
+                    <div class="article-contact">
+                        Questions? Contact us at <a href="mailto:marketing@kpd.be">marketing@kpd.be</a> or reach out to your usual KPD representative.
+                    </div>
+                </div>
+            </article>
+
+            <!-- ══ DUTCH ═════════════════════════════════════════════ -->
+            <article data-lang="nl">
+                <span class="article-category">Bedrijfsnieuws</span>
+                <h1 class="article-title">KPD treedt toe tot Aceve: Een sterkere basis voor de bouwsector</h1>
+                <div class="article-meta">
+                    <span>3 december 2025</span>
+                    <span class="meta-dot"></span>
+                    <span>KPD</span>
+                </div>
+
+                <div class="article-body">
+                    <p>KPD heeft officieel Aceve vervoegd, een Europese marktleider in software voor installatie-, bouw- en technische dienstenbedrijven. Deze strategische stap versterkt de positie van KPD in de Benelux-regio en draagt bij aan de ontwikkeling van een geïntegreerd softwareplatform voor de bouwsector.</p>
+
+                    <h2>Wat betekent dit voor klanten?</h2>
+
+                    <div class="kv-grid">
+                        <div class="kv-card">
+                            <strong>Operationele continuïteit</strong>
+                            <span>Klanten blijven alle KPD-modules en toepassingen gebruiken zonder onderbreking. Teams, diensten en processen blijven ongewijzigd.</span>
+                        </div>
+                        <div class="kv-card">
+                            <strong>Versterkte innovatiecapaciteit</strong>
+                            <span>Het partnerschap geeft KPD de schaal om de roadmap te versnellen — calculatie, projectbeheer, logistiek, financiële controle, integraties, automatisering en AI.</span>
+                        </div>
+                        <div class="kv-card">
+                            <strong>Sterkere Europese basis</strong>
+                            <span>Samen vormen KPD en Aceve een softwaregroep met een gecombineerde omzet van meer dan 100 miljoen euro en grondige expertise in bouw- en installatieprocessen.</span>
+                        </div>
+                        <div class="kv-card">
+                            <strong>Toekomstbestendig platform</strong>
+                            <span>Met een breder productportfolio en de steun van Aceve kan KPD focussen op stabiliteit, continuïteit en langdurige innovatie voor klanten.</span>
+                        </div>
+                    </div>
+
+                    <h2>Leiderschap en visie</h2>
+                    <p>Niels Decraene is aangetreden als CEO met jarenlange internationale ervaring in het opbouwen en leiden van go-to-market teams bij toonaangevende software- en SaaS-bedrijven. Hij bracht zijn expertise op in het ontwikkelen van activiteiten doorheen Europa en het uitschalen van organisaties in competitieve, technologiegedreven markten.</p>
+
+                    <div class="article-highlight">
+                        "Bouwbedrijven ondersteunen met software die complexe processen beheersbaar maakt en de projectcontrole versterkt."
+                    </div>
+
+                    <p>Onder zijn leiding wil KPD uitgroeien tot een moderne, schaalbare en toekomstgerichte softwarepartner. De strategie zet in op modulaire platformen, sterke workflows en geïntegreerde oplossingen. Digitalisering slaagt wanneer software mee evolueert met de realiteit van hedendaagse bouwprojecten — van aanbesteding over financiële opvolging tot uitvoering.</p>
+
+                    <h2>Rol binnen Aceve</h2>
+                    <p>Gesteund door EQT Private Equity vertegenwoordigt de integratie van KPD een strategische versnelling. Deze samenwerking levert meetbare voordelen op:</p>
+                    <ul>
+                        <li>Grotere schaal voor roadmap-versnelling</li>
+                        <li>Gerichte investeringen in sleuteloperationele domeinen</li>
+                        <li>Snellere innovatie in integraties en automatisering</li>
+                        <li>Toegang tot complementaire oplossingen binnen de Aceve-groep</li>
+                    </ul>
+
+                    <div class="article-contact">
+                        Vragen? Neem contact op via <a href="mailto:marketing@kpd.be">marketing@kpd.be</a> of contacteer uw vaste KPD-vertegenwoordiger.
+                    </div>
+                </div>
+            </article>
+
+            <!-- ══ FRENCH ════════════════════════════════════════════ -->
+            <article data-lang="fr">
+                <span class="article-category">Actualités</span>
+                <h1 class="article-title">KPD rejoint Aceve : Une plateforme plus forte pour le secteur de la construction</h1>
+                <div class="article-meta">
+                    <span>3 décembre 2025</span>
+                    <span class="meta-dot"></span>
+                    <span>KPD</span>
+                </div>
+
+                <div class="article-body">
+                    <p>KPD a franchi une étape majeure en rejoignant officiellement Aceve, leader européen des logiciels pour les entreprises d'installation, de construction et de services techniques. Cette intégration renforce la position de KPD dans la région Benelux et contribue au développement d'une plateforme logicielle intégrée pour l'industrie de la construction.</p>
+
+                    <h2>Ce que cela signifie pour les clients</h2>
+
+                    <div class="kv-grid">
+                        <div class="kv-card">
+                            <strong>Continuité opérationnelle</strong>
+                            <span>Les utilisateurs continueront à accéder à tous les modules et applications KPD sans interruption. Les équipes, services et processus demeurent inchangés.</span>
+                        </div>
+                        <div class="kv-card">
+                            <strong>Capacité d'innovation renforcée</strong>
+                            <span>L'intégration offre à KPD l'échelle nécessaire pour accélérer sa roadmap — calcul, gestion de projets, logistique, contrôle financier, intégrations, automatisation et IA.</span>
+                        </div>
+                        <div class="kv-card">
+                            <strong>Base européenne solide</strong>
+                            <span>Ensemble, KPD et Aceve constituent un groupe robuste avec un chiffre d'affaires combiné dépassant 100 millions d'euros et une expertise approfondie dans la construction.</span>
+                        </div>
+                        <div class="kv-card">
+                            <strong>Plateforme pérenne</strong>
+                            <span>Avec un portefeuille élargi et le soutien d'Aceve, KPD peut miser sur la stabilité, la continuité et l'innovation à long terme pour ses clients.</span>
+                        </div>
+                    </div>
+
+                    <h2>Nouvelle direction et vision</h2>
+                    <p>Niels Decraene a rejoint KPD en tant que PDG, apportant des décennies d'expérience internationale dans le développement d'équipes et la direction d'entreprises logicielles et SaaS à travers l'Europe.</p>
+
+                    <div class="article-highlight">
+                        « Aider les entreprises de construction grâce à un logiciel qui rend les processus complexes maîtrisables et renforce le contrôle de projet. »
+                    </div>
+
+                    <p>Sous sa direction, KPD ambitionne de devenir un partenaire logiciel moderne, évolutif et orienté vers l'avenir. La stratégie mise sur des plateformes modulaires, des workflows solides et des écosystèmes intégrés. La numérisation réussit quand le logiciel évolue avec la réalité des projets de construction modernes — de l'appel d'offres au suivi financier et à l'exécution.</p>
+
+                    <h2>Rôle au sein d'Aceve</h2>
+                    <p>Soutenue par EQT Private Equity, cette intégration marque une accélération stratégique. Elle crée des avantages concrets :</p>
+                    <ul>
+                        <li>Meilleure échelle pour accélérer la feuille de route</li>
+                        <li>Investissements ciblés dans les domaines opérationnels clés</li>
+                        <li>Innovation accélérée dans les intégrations et l'automatisation</li>
+                        <li>Accès à des solutions complémentaires au sein du groupe Aceve</li>
+                    </ul>
+
+                    <div class="article-contact">
+                        Des questions ? Contactez-nous à <a href="mailto:marketing@kpd.be">marketing@kpd.be</a> ou adressez-vous à votre représentant KPD habituel.
+                    </div>
+                </div>
+            </article>
+
+        </main>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/manual.js"></script>
+</body>
+</html>

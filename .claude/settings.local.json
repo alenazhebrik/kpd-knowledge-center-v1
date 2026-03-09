@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx --version)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(python3 /tmp/gen_kpd_pages.py)",
+      "Bash(xargs file)",
+      "Bash(ls -lh /Users/alena/kpd-knowledge-center/*.html)",
+      "Bash(grep -l \"<link.*stylesheet\" /Users/alena/kpd-knowledge-center/*.html)",
+      "Bash(python3 /tmp/kpd_refactor.py)"
+    ]
+  }
+}

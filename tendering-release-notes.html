@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tendering Release Notes - KPD Knowledge Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/manual.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+                <a href="index.html" class="logo">
+            <svg width="108" height="32" viewBox="0 0 108 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="1" width="4" height="28" rx="1.8" fill="#1e1b5e"/>
+                <path d="M3.8 16 L15 2" stroke="#1e1b5e" stroke-width="4.2" stroke-linecap="round"/>
+                <path d="M3.8 16 L15 30" stroke="#1e1b5e" stroke-width="4.2" stroke-linecap="round"/>
+                <path d="M8 22 L15 30" stroke="#6381E8" stroke-width="4.2" stroke-linecap="round"/>
+                <text x="22" y="24" font-family="Inter,-apple-system,BlinkMacSystemFont,sans-serif"
+                      font-weight="800" font-size="23" fill="#1e1b5e" letter-spacing="-0.3">PD</text>
+            </svg>
+        </a>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="user-avatar">AZ</div>
+                <span class="user-email">Logged in as alena.zhebryk@kpd.be</span>
+            </div>
+            <div class="language-selector">
+                <button>NL</button>
+                <button class="active">EN</button>
+                <button>FR</button>
+            </div>
+            <div class="support-wrapper">
+                <button class="support-btn" id="supportBtn" data-i18n="nav.support">Support</button>
+                <div class="support-dropdown" id="supportDropdown">
+                    <div class="support-section-label" data-i18n="nav.logmeinLabel">LogMeIn:</div>
+                    <div class="logmein-row">
+                        <div class="logmein-input-wrapper">
+                            <span class="logmein-pencil">✏</span>
+                            <input class="logmein-input" type="text" placeholder="Voer de code van 6 cijfers in" data-i18n-placeholder="nav.logmeinPlaceholder" maxlength="6" id="logmeinCode">
+                            <span class="logmein-required-dot"></span>
+                        </div>
+                        <button class="logmein-start-btn" id="logmeinStartBtn" data-i18n="nav.logmeinStart">START LOGMEIN</button>
+                    </div>
+                    <div class="support-section-label" data-i18n="nav.teamviewerLabel">Teamviewer:</div>
+                    <button class="teamviewer-btn" id="teamviewerStartBtn">
+                        <div class="tv-icon-wrap">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 17L3 12L7 7" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M3 12H21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M17 7L21 12L17 17" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span data-i18n="nav.teamviewerStart">Start Teamviewer</span>
+                    </button>
+                    <ul class="support-links-list">
+                        <li><a href="#" data-i18n="nav.shortcutApps">shortcut apps bureaulad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <button class="sign-out-btn" data-i18n="nav.signOut">Sign out</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar with Chapters -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="back-link">
+                    <span>←</span>
+                    <span data-i18n="manualNav.backLink">Back to Knowledge Center</span>
+                </a>
+                <div class="sidebar-title">
+                    <span>📋</span><span>Tendering Release Notes</span>
+                </div>
+            </div>
+
+            <div id="rn-sidebar"></div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="breadcrumb">
+                <a href="index.html">Knowledge Center</a>
+                <span>›</span>
+                <span>Tendering</span>
+                <span>›</span>
+                <span>Release Notes</span>
+            </div>
+
+            <h1 class="page-title">Tendering Release Notes</h1>
+            <p class="page-subtitle">Changelog and release history for Tendering.</p>
+
+            <div id="rn-content"></div>
+
+        </main>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/manual.js"></script>
+    <script>
+    (function () {
+        function getLang() { return localStorage.getItem('kpd-lang') || 'nl'; }
+
+        function render(entries) {
+            var sb = document.getElementById('rn-sidebar');
+            var mc = document.getElementById('rn-content');
+            if (!entries || !entries.length) {
+                sb.innerHTML = '<div class="chapter expanded"><div class="chapter-header" onclick="this.parentElement.classList.toggle(\'expanded\')"><span class="chapter-icon"><span>📋</span><span>Release Notes</span></span><span class="chapter-arrow">›</span></div><div class="chapter-content"><a href="#" class="article-link active"><span class="article-icon">📋</span><span>Coming soon</span></a></div></div>';
+                mc.innerHTML = '<div class="content-section"><div class="info-box"><div class="info-box-title">📋 Release Notes coming soon</div><p class="section-text" style="margin-bottom:0">Release notes for Tendering will be published here.</p></div></div>';
+                return;
+            }
+            var lang = getLang();
+            var sorted = entries.slice().sort(function (a, b) {
+                return (b.date || '').localeCompare(a.date || '');
+            });
+
+            var sbHtml = '<div class="chapter expanded"><div class="chapter-header" onclick="this.parentElement.classList.toggle(\'expanded\')"><span class="chapter-icon"><span>📋</span><span>Release Notes</span></span><span class="chapter-arrow">›</span></div><div class="chapter-content">';
+            sorted.forEach(function (e, i) {
+                sbHtml += '<a href="#rn-' + e.version.replace(/\./g, '-') + '" class="article-link' + (i === 0 ? ' active' : '') + '"><span class="article-icon">📋</span><span>v' + e.version + '</span></a>';
+            });
+            sbHtml += '</div></div>';
+            sb.innerHTML = sbHtml;
+
+            var mcHtml = '';
+            sorted.forEach(function (e) {
+                var id = 'rn-' + e.version.replace(/\./g, '-');
+                mcHtml += '<div class="content-section" id="' + id + '">';
+                mcHtml += '<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:16px">';
+                mcHtml += '<h2 style="font-size:1.15rem;font-weight:700;color:var(--navy)">v' + e.version + '</h2>';
+                mcHtml += '<span style="font-size:12px;color:var(--text-muted)">' + (e.date || '') + '</span></div>';
+                mcHtml += '<div class="section-text">' + (e[lang] || e.en || '') + '</div>';
+                mcHtml += '</div>';
+            });
+            mc.innerHTML = mcHtml;
+        }
+
+        var cache = null;
+        function loadAndRender() {
+            if (cache) { render(cache); return; }
+            fetch('data/release-notes-tendering.json')
+                .then(function (r) { return r.json(); })
+                .then(function (d) { cache = d; render(d); });
+        }
+
+        document.querySelectorAll('.language-selector button').forEach(function (btn) {
+            btn.addEventListener('click', function () { if (cache) render(cache); });
+        });
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadAndRender);
+        } else {
+            loadAndRender();
+        }
+    }());
+    </script>
+</body>
+</html>

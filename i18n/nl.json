@@ -1,0 +1,73 @@
+{
+  "nav": {
+    "support": "Support",
+    "logmeinLabel": "LogMeIn:",
+    "logmeinPlaceholder": "Voer de code van 6 cijfers in",
+    "logmeinStart": "START LOGMEIN",
+    "teamviewerLabel": "Teamviewer:",
+    "teamviewerStart": "Start Teamviewer",
+    "shortcutApps": "snelkoppeling apps bureaublad",
+    "signOut": "Afmelden"
+  },
+  "sidebar": {
+    "modules": "Modules",
+    "generalSettings": "Algemene instellingen",
+    "dailyReport": "Het dagrapport",
+    "einvoice": "E-factuur",
+    "finance": "Financiën",
+    "kpdCloud": "KPD Cloud",
+    "logistics": "Logistiek",
+    "peppol": "PEPPOL",
+    "project": "Project",
+    "publican": "Publican",
+    "realEstate": "Vastgoed",
+    "userManagement": "Gebruikersbeheer",
+    "tendering": "Aanbestedingen",
+    "wic": "WIC",
+    "manual": "Handleiding",
+    "releaseNotes": "Release-notities",
+    "faq": "FAQ",
+    "howToSetup": "Hoe het systeem instellen",
+    "wicman": "WICMan"
+  },
+  "manualNav": {
+    "backLink": "Terug naar Kenniscentrum"
+  },
+  "home": {
+    "badge": "Hulp & Documentatie",
+    "heroTitle": "Kenniscentrum van KPD",
+    "heroSubtitle": "Vind antwoorden, gidsen en tutorials voor alle KPD-modules",
+    "searchPlaceholder": "Zoek naar alles… probeer \"project aanmaken\"",
+    "tagFinance": "financiën",
+    "tagTender": "aanbesteding registratie",
+    "tagProject": "project aanmaken",
+    "popularTopics": "Populaire onderwerpen",
+    "featuredTitle": "Bekijk onze tutorials",
+    "featuredSubtitle": "Onze consultants maken stap-voor-stap videogidsen over hoe u met KPD-modules werkt",
+    "featuredButton": "Mediabibliotheek",
+    "whatsNew": "Wat is er nieuw",
+    "news1Title": "KPD treedt toe tot ACEVE",
+    "news1Subtitle": "Geweldig nieuws! KPD is officieel toegetreden tot ACEVE, een belangrijke mijlpaal in onze reis om nog betere bouwsoftwareoplossingen te leveren.",
+    "news2Title": "KPD maakt gebruik van AI",
+    "news2Subtitle": "Ontdek hoe KPD AI-technologie integreert om de productiviteit te verbeteren, workflows te stroomlijnen en slimmere inzichten te leveren voor bouwprojecten.",
+    "contactTitle": "Heb je nog vragen?",
+    "contactButton": "Neem contact op"
+  },
+  "media": {
+    "backLink": "Terug naar Kenniscentrum",
+    "pageTitle": "Mediabibliotheek",
+    "breadcrumbHome": "Kenniscentrum",
+    "breadcrumbPage": "Mediabibliotheek",
+    "subtitle1": "Videogidsen, webinar-opnames en productdemo's voor alle KPD-modules.",
+    "subtitle2": "Klik op een video om deze op YouTube te bekijken.",
+    "logistics": "DEMO Logistiek",
+    "tendering": "DEMO Aanbestedingen",
+    "timesheet": "DEMO Urenregistratie App",
+    "invoice": "DEMO Factuurgoedkeuring",
+    "logisticsCount": "3 video's",
+    "tenderingCount": "4 video's",
+    "timesheetCount": "1 video",
+    "invoiceCount": "1 video",
+    "watchYoutube": "Bekijk op YouTube"
+  }
+}

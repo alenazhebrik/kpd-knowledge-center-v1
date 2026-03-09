@@ -1,0 +1,236 @@
+/* ================================================================
+   KPD Knowledge Center — MEDIA LIBRARY PAGE STYLES
+   ================================================================ */
+
+/* ── Main content wrapper ──────────────────────────────────────── */
+.media-main {
+    flex: 1;
+    padding: 48px 64px;
+    min-width: 0; /* prevent overflow in flex context */
+}
+
+/* ── Sidebar category navigation ───────────────────────────────── */
+.media-nav {
+    padding: 4px 0;
+}
+
+.media-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px 9px 21px; /* 21px = 24px - 3px (border) */
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(30, 27, 94, 0.65);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+    cursor: pointer;
+}
+
+.media-nav-item:hover,
+.media-nav-item.active {
+    background: var(--blue-pale);
+    color: var(--navy);
+    border-left-color: var(--blue);
+}
+
+.media-nav-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.media-nav-count {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(99, 129, 232, 0.1);
+    color: var(--blue);
+    border-radius: 10px;
+    padding: 1px 8px;
+}
+
+/* ── Page Hero ─────────────────────────────────────────────────── */
+.media-hero {
+    margin-bottom: 48px;
+}
+
+/* ── Category Section ──────────────────────────────────────────── */
+.media-section {
+    margin-bottom: 64px;
+    scroll-margin-top: 80px;
+}
+
+.media-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(99, 129, 232, 0.12);
+}
+
+.section-color-bar {
+    width: 4px;
+    height: 20px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.section-video-count {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(30, 27, 94, 0.4);
+}
+
+/* ── Video Grid ────────────────────────────────────────────────── */
+.videos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* ── Video Card ────────────────────────────────────────────────── */
+.video-card {
+    background: white;
+    border: 1px solid rgba(99, 129, 232, 0.14);
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    box-shadow: 0 2px 8px rgba(30, 27, 94, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+}
+
+.video-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(99, 129, 232, 0.18);
+    border-color: var(--blue);
+}
+
+/* ── Thumbnail ─────────────────────────────────────────────────── */
+.video-thumb-wrap {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #1a1758; /* fallback while image loads */
+}
+
+.video-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.video-card:hover .video-thumb {
+    transform: scale(1.04);
+    opacity: 0.82;
+}
+
+/* ── Play button (always visible, turns brand-blue on hover) ───── */
+.video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 52px;
+    height: 52px;
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.video-card:hover .video-play {
+    background: rgba(99, 129, 232, 0.92);
+    transform: translate(-50%, -50%) scale(1.12);
+}
+
+/* CSS triangle play icon */
+.play-triangle {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 9px 0 9px 17px;
+    border-color: transparent transparent transparent white;
+    margin-left: 4px; /* optical center */
+}
+
+/* ── YouTube badge (bottom-right of thumbnail) ─────────────────── */
+.yt-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 4px;
+    padding: 3px 8px 3px 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.02em;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+/* ── Card body ─────────────────────────────────────────────────── */
+.video-info {
+    padding: 14px 16px 16px;
+}
+
+.video-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.45;
+    margin-bottom: 6px;
+}
+
+.video-ext-link {
+    font-size: 11px;
+    color: rgba(30, 27, 94, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ── Empty state (for future use) ──────────────────────────────── */
+.videos-empty {
+    grid-column: 1 / -1;
+    padding: 32px;
+    text-align: center;
+    color: rgba(30, 27, 94, 0.4);
+    font-size: 14px;
+}
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+    .videos-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+    .media-main { padding: 32px 32px; }
+}
+
+@media (max-width: 768px) {
+    .media-main  { padding: 32px 20px; }
+    .videos-grid { grid-template-columns: 1fr; }
+    .media-section-title { font-size: 16px; }
+}

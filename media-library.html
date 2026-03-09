@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Library - KPD Knowledge Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/manual.css">
+    <link rel="stylesheet" href="css/media.css">
+</head>
+<body>
+
+    <!-- ── Header ────────────────────────────────────────────────── -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <svg width="108" height="32" viewBox="0 0 108 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="1" width="4" height="28" rx="1.8" fill="#1e1b5e"/>
+                <path d="M3.8 16 L15 2" stroke="#1e1b5e" stroke-width="4.2" stroke-linecap="round"/>
+                <path d="M3.8 16 L15 30" stroke="#1e1b5e" stroke-width="4.2" stroke-linecap="round"/>
+                <path d="M8 22 L15 30" stroke="#6381E8" stroke-width="4.2" stroke-linecap="round"/>
+                <text x="22" y="24" font-family="Inter,-apple-system,BlinkMacSystemFont,sans-serif"
+                      font-weight="800" font-size="23" fill="#1e1b5e" letter-spacing="-0.3">PD</text>
+            </svg>
+        </a>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="user-avatar">AZ</div>
+                <span class="user-email">Logged in as alena.zhebryk@kpd.be</span>
+            </div>
+            <div class="language-selector">
+                <button>NL</button>
+                <button class="active">EN</button>
+                <button>FR</button>
+            </div>
+            <div class="support-wrapper">
+                <button class="support-btn" id="supportBtn" data-i18n="nav.support">Support</button>
+                <div class="support-dropdown" id="supportDropdown">
+                    <div class="support-section-label" data-i18n="nav.logmeinLabel">LogMeIn:</div>
+                    <div class="logmein-row">
+                        <div class="logmein-input-wrapper">
+                            <span class="logmein-pencil">✏</span>
+                            <input class="logmein-input" type="text" placeholder="Voer de code van 6 cijfers in" data-i18n-placeholder="nav.logmeinPlaceholder" maxlength="6" id="logmeinCode">
+                            <span class="logmein-required-dot"></span>
+                        </div>
+                        <button class="logmein-start-btn" id="logmeinStartBtn" data-i18n="nav.logmeinStart">START LOGMEIN</button>
+                    </div>
+                    <div class="support-section-label" data-i18n="nav.teamviewerLabel">Teamviewer:</div>
+                    <button class="teamviewer-btn" id="teamviewerStartBtn">
+                        <div class="tv-icon-wrap">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 17L3 12L7 7" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M3 12H21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M17 7L21 12L17 17" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span data-i18n="nav.teamviewerStart">Start Teamviewer</span>
+                    </button>
+                    <ul class="support-links-list">
+                        <li><a href="#" data-i18n="nav.shortcutApps">shortcut apps bureaulad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <button class="sign-out-btn" data-i18n="nav.signOut">Sign out</button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- ── Sidebar ───────────────────────────────────────────── -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="back-link">
+                    <span>←</span>
+                    <span data-i18n="manualNav.backLink">Back to Knowledge Center</span>
+                </a>
+                <div class="sidebar-title">
+                    <!-- film strip icon -->
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="20" height="20" rx="3" stroke="#6381E8" stroke-width="1.8"/>
+                        <path d="M2 7h20M2 17h20M7 2v5M17 2v5M7 17v5M17 17v5" stroke="#6381E8" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <span data-i18n="media.pageTitle">Media Library</span>
+                </div>
+            </div>
+
+            <nav class="media-nav">
+                <a href="#logistics" class="media-nav-item">
+                    <span class="media-nav-dot" style="background:#0D9488"></span>
+                    <span data-i18n="media.logistics">DEMO Logistics</span>
+                    <span class="media-nav-count">3</span>
+                </a>
+                <a href="#tendering" class="media-nav-item">
+                    <span class="media-nav-dot" style="background:#DC2626"></span>
+                    <span data-i18n="media.tendering">DEMO Tendering</span>
+                    <span class="media-nav-count">4</span>
+                </a>
+                <a href="#timesheet" class="media-nav-item">
+                    <span class="media-nav-dot" style="background:#F5923E"></span>
+                    <span data-i18n="media.timesheet">DEMO Timesheet App</span>
+                    <span class="media-nav-count">1</span>
+                </a>
+                <a href="#invoice" class="media-nav-item">
+                    <span class="media-nav-dot" style="background:#7C3AED"></span>
+                    <span data-i18n="media.invoice">DEMO Invoice Approval</span>
+                    <span class="media-nav-count">1</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- ── Main Content ──────────────────────────────────────── -->
+        <main class="media-main">
+
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="index.html" data-i18n="media.breadcrumbHome">Knowledge Center</a>
+                <span>›</span>
+                <span data-i18n="media.breadcrumbPage">Media Library</span>
+            </nav>
+
+            <!-- Page header -->
+            <h1 class="page-title" data-i18n="media.pageTitle">Media Library</h1>
+            <p class="page-subtitle"><span data-i18n="media.subtitle1">Video guides, webinar recordings and product demos for all KPD modules.</span><br><span data-i18n="media.subtitle2">Click any video to watch it on YouTube.</span></p>
+
+            <!-- ══════════════════════════════════════════════════════ -->
+            <!-- SECTION 1 — DEMO Logistics                           -->
+            <!-- ══════════════════════════════════════════════════════ -->
+            <section class="media-section" id="logistics">
+                <h2 class="media-section-title">
+                    <span class="section-color-bar" style="background:#0D9488"></span>
+                    <span data-i18n="media.logistics">DEMO Logistics</span>
+                    <span class="section-video-count" data-i18n="media.logisticsCount">3 videos</span>
+                </h2>
+                <div class="videos-grid">
+
+                    <!-- Requirements App -->
+                    <a href="https://www.youtube.com/watch?v=UjouMPwDwU0&t=2s"
+                       target="_blank" rel="noopener noreferrer" class="video-card">
+                        <div class="video-thumb-wrap">
+                            <img src="https://img.youtube.com/vi/UjouMPwDwU0/hqdefault.jpg"
+                                 alt="Requirements App" class="video-thumb" loading="lazy">
+                            <div class="video-play"><span class="play-triangle"></span></div>
+                            <div class="yt-badge">
+                                <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                                    <rect width="14" height="10" rx="2" fill="#FF0000"/>
+                                    <path d="M5.5 3L9.5 5L5.5 7V3Z" fill="white"/>
+                                </svg>
+                                YouTube
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Requirements App</div>
+                            <div class="video-ext-link">
+                                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M5 2H2a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1V7M8 1h3v3M5.5 6.5L11 1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span data-i18n="media.watchYoutube">Watch on YouTube</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Logistics App -->
+                    <a href="https://www.youtube.com/watch?v=zu4DDS6SdHU"
+                       target="_blank" rel="noopener noreferrer" class="video-card">
+                        <div class="video-thumb-wrap">
+                            <img src="https://img.youtube.com/vi/zu4DDS6SdHU/hqdefault.jpg"
+                                 alt="Logistics App" class="video-thumb" loading="lazy">
+                            <div class="video-play"><span class="play-triangle"></span></div>
+                            <div class="yt-badge">
+                                <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                                    <rect width="14" height="10" rx="2" fill="#FF0000"/>
+                                    <path d="M5.5 3L9.5 5L5.5 7V3Z" fill="white"/>
+                                </svg>
+                                YouTube
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Logistics App</div>
+                            <div class="video-ext-link">
+                                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M5 2H2a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1V7M8 1h3v3M5.5 6.5L11 1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span data-i18n="media.watchYoutube">Watch on YouTube</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Shipments App -->
+                    <a href="https://www.youtube.com/watch?v=a5vcF-eN5t4"
+                       target="_blank" rel="noopener noreferrer" class="video-card">
+                        <div class="video-thumb-wrap">
+                            <img src="https://img.youtube.com/vi/a5vcF-eN5t4/hqdefault.jpg"
+                                 alt="Shipments App" class="video-thumb" loading="lazy">
+                            <div class="video-play"><span class="play-triangle"></span></div>
+                            <div class="yt-badge">
+                                <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                                    <rect width="14" height="10" rx="2" fill="#FF0000"/>
+                                    <path d="M5.5 3L9.5 5L5.5 7V3Z" fill="white"/>
+                                </svg>
+                                YouTube
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Shipments App</div>
+                            <div class="video-ext-link">
+                                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M5 2H2a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1V7M8 1h3v3M5.5 6.5L11 1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span data-i18n="media.watchYoutube">Watch on YouTube</span>
+                            </div>
+                        </div>
+                    </a>
+
+                </div><!-- /videos-grid -->
+            </section>
+
+
+            <!-- ══════════════════════════════════════════════════════ -->
+            <!-- SECTION 2 — DEMO Tendering                           -->
+            <!-- ══════════════════════════════════════════════════════ -->
+            <section class="media-section" id="tendering">
+                <h2 class="media-section-title">
+                    <span class="section-color-bar" style="background:#DC2626"></span>
+                    DEMO KPD Tendering | vNext
+                    <span class="section-video-count">4 videos</span>
+                </h2>
+                <div class="videos-grid">
+
+                    <!-- Revision Formula Index I 2021 -->
+                    <a href="https://www.youtube.com/watch?v=mHgRsTiFgno"
+                       target="_blank" rel="noopener noreferrer" class="video-card">
+                        <div class="video-thumb-wrap">
+                            <img src="https://img.youtube.com/vi/mHgRsTiFgno/hqdefault.jpg"
+                                 alt="Revision Formula Index I 2021" class="video-thumb" loading="lazy">
+                            <div class="video-play"><span class="play-triangle"></span></div>
+                            <div class="yt-badge">
+                                <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                                    <rect width="14" height="10" rx="2" fill="#FF0000"/>
+                                    <path d="M5.5 3L9.5 5L5.5 7V3Z" fill="white"/>
+                                </svg>
+                                YouTube
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Revision Formula Index I 2021</div>
+                            <div class="video-ext-link">
+                                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M5 2H2a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1V7M8 1h3v3M5.5 6.5L11 1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span data-i18n="media.watchYoutube">Watch on YouTube</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Webinar Tendering 06/02/2023 -->
+                    <a href="https://www.youtube.com/watch?v=Zt-jrPowJhA"
+                       target="_blank" rel="noopener noreferrer" class="video-card">
+                        <div class="video-thumb-wrap">
+                            <img src="https://img.youtube.com/vi/Zt-jrPowJhA/hqdefault.jpg"
+                                 alt="Webinar Tendering 06/02/2023" class="video-thumb" loading="lazy">
+                            <div class="video-play"><span class="play-triangle"></span></div>
+                            <div class="yt-badge">
+                                <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                                    <rect width="14" height="10" rx="2" fill="#FF0000"/>
+                                    <path d="M5.5 3L9.5 5L5.5 7V3Z" fill="white"/>
+                                </svg>
+                                YouTube
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Webinar Tendering 06/02/2023</div>
+                            <div class="video-ext-link">
+                                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M5 2H2a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1V7M8 1h3v3M5.5 6.5L11 1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span data-i18n="media.watchYoutube">Watch on YouTube</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- BIM -->
+                    <a href="https://www.youtube.com/watch?v=HvWNKLqiE7k"
+                       target="_blank" rel="noopener noreferrer" class="video-card">
+                        <div class="video-thumb-wrap">
+                            <img src="https://img.youtube.com/vi/HvWNKLqiE7k/hqdefault.jpg"
+                                 alt="vNext: BIM" class="video-thumb" loading="lazy">
+                            <div class="video-play"><span class="play-triangle"></span></div>
+                            <div class="yt-badge">
+                                <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                                    <rect width="14" height="10" rx="2" fill="#FF0000"/>
+                                    <path d="M5.5 3L9.5 5L5.5 7V3Z" fill="white"/>
+                                </svg>
+                                YouTube
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">vNext: BIM</div>
+                            <div class="video-ext-link">
+                                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M5 2H2a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1V7M8 1h3v3M5.5 6.5L11 1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span data-i18n="media.watchYoutube">Watch on YouTube</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Customer Day 2024 -->
+                    <a href="https://www.youtube.com/watch?v=e7Fhs2-g1_w"
+                       target="_blank" rel="noopener noreferrer" class="video-card">
+                        <div class="video-thumb-wrap">
+                            <img src="https://img.youtube.com/vi/e7Fhs2-g1_w/hqdefault.jpg"
+                                 alt="Customer Day 2024" class="video-thumb" loading="lazy">
+                            <div class="video-play"><span class="play-triangle"></span></div>
+                            <div class="yt-badge">
+                                <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                                    <rect width="14" height="10" rx="2" fill="#FF0000"/>
+                                    <path d="M5.5 3L9.5 5L5.5 7V3Z" fill="white"/>
+                                </svg>
+                                YouTube
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Customer Day 2024</div>
+                            <div class="video-ext-link">
+                                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M5 2H2a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1V7M8 1h3v3M5.5 6.5L11 1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span data-i18n="media.watchYoutube">Watch on YouTube</span>
+                            </div>
+                        </div>
+                    </a>
+
+                </div><!-- /videos-grid -->
+            </section>
+
+
+            <!-- ══════════════════════════════════════════════════════ -->
+            <!-- SECTION 3 — DEMO Timesheet App                       -->
+            <!-- ══════════════════════════════════════════════════════ -->
+            <section class="media-section" id="timesheet">
+                <h2 class="media-section-title">
+                    <span class="section-color-bar" style="background:#F5923E"></span>
+                    <span data-i18n="media.timesheet">DEMO Timesheet App</span>
+                    <span class="section-video-count" data-i18n="media.timesheetCount">1 video</span>
+                </h2>
+                <div class="videos-grid">
+
+                    <!-- Timesheet App -->
+                    <a href="https://youtu.be/YbI6BAJ16Ng"
+                       target="_blank" rel="noopener noreferrer" class="video-card">
+                        <div class="video-thumb-wrap">
+                            <img src="https://img.youtube.com/vi/YbI6BAJ16Ng/hqdefault.jpg"
+                                 alt="Timesheet App Demo" class="video-thumb" loading="lazy">
+                            <div class="video-play"><span class="play-triangle"></span></div>
+                            <div class="yt-badge">
+                                <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                                    <rect width="14" height="10" rx="2" fill="#FF0000"/>
+                                    <path d="M5.5 3L9.5 5L5.5 7V3Z" fill="white"/>
+                                </svg>
+                                YouTube
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Timesheet App Demo</div>
+                            <div class="video-ext-link">
+                                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M5 2H2a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1V7M8 1h3v3M5.5 6.5L11 1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span data-i18n="media.watchYoutube">Watch on YouTube</span>
+                            </div>
+                        </div>
+                    </a>
+
+                </div><!-- /videos-grid -->
+            </section>
+
+
+            <!-- ══════════════════════════════════════════════════════ -->
+            <!-- SECTION 4 — DEMO Invoice Approval                    -->
+            <!-- ══════════════════════════════════════════════════════ -->
+            <section class="media-section" id="invoice">
+                <h2 class="media-section-title">
+                    <span class="section-color-bar" style="background:#7C3AED"></span>
+                    <span data-i18n="media.invoice">DEMO Invoice Approval</span>
+                    <span class="section-video-count" data-i18n="media.invoiceCount">1 video</span>
+                </h2>
+                <div class="videos-grid">
+
+                    <!-- Invoice Approval -->
+                    <a href="https://youtu.be/aYnvLKK5e0k"
+                       target="_blank" rel="noopener noreferrer" class="video-card">
+                        <div class="video-thumb-wrap">
+                            <img src="https://img.youtube.com/vi/aYnvLKK5e0k/hqdefault.jpg"
+                                 alt="Invoice Approval Demo" class="video-thumb" loading="lazy">
+                            <div class="video-play"><span class="play-triangle"></span></div>
+                            <div class="yt-badge">
+                                <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                                    <rect width="14" height="10" rx="2" fill="#FF0000"/>
+                                    <path d="M5.5 3L9.5 5L5.5 7V3Z" fill="white"/>
+                                </svg>
+                                YouTube
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Invoice Approval Demo</div>
+                            <div class="video-ext-link">
+                                <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M5 2H2a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1V7M8 1h3v3M5.5 6.5L11 1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span data-i18n="media.watchYoutube">Watch on YouTube</span>
+                            </div>
+                        </div>
+                    </a>
+
+                </div><!-- /videos-grid -->
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/media.js"></script>
+</body>
+</html>
